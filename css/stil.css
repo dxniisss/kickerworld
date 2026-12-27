@@ -106,7 +106,9 @@ ul,ol{list-style:none}
 
 /* Bühnen: Schrift liegt perspektivisch richtig als Farbe auf dem Rasen des Fotos.
    Alles rechnet in Foto-Pixeln (1600 breit) und wird als Ganzes auf --b skaliert. */
-.platz{--mass:tan(atan2(var(--b),1600px));position:absolute;left:0;bottom:0;width:1600px;height:1250px;transform-origin:0 100%;scale:var(--mass)}
+/* Safari bis 26 verrechnet tan(atan2()) mit vw falsch, darum --bpx als echte Länge: So kommen dort nur Pixel an. */
+@property --bpx{syntax:"<length>";inherits:true;initial-value:0px}
+.platz{--bpx:var(--b);--mass:tan(atan2(var(--bpx),1600px));position:absolute;left:0;bottom:0;width:1600px;height:1250px;transform-origin:0 100%;scale:var(--mass)}
 .p-foto{width:1600px;height:auto;max-width:none}
 .p-vorn{position:absolute;left:440px;top:575px;max-width:none}
 .halme{position:absolute;left:0;top:620px;width:1600px;height:440px;background:url(../bilder/halme.avif);pointer-events:none}
